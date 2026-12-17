@@ -78,3 +78,67 @@ The MongoDB connection error was resolved successfully. The Express backend esta
 Code0 assisted with code understanding, root-cause analysis and debugging. I reviewed the recommendations, implemented the appropriate changes and verified the application's behaviour independently.
 
 **Status:** Completed.
+## Activity 2: Database Schema Review and Validation Improvements
+
+**Date:** 17 December 2026
+
+### Objective
+
+Improve the Mongoose application schema to ensure data integrity and prevent invalid records.
+
+### Prompt Given to Code0
+
+Review InternTrack/backend/models/Application.js. Explain the Mongoose schema and each validation rule. Identify missing validations, potential bugs and edge cases. Suggest simple improvements without unnecessarily increasing complexity.
+
+### Code0 Analysis and Suggestions
+
+Code0 reviewed the application schema and suggested additional string validation, integer-only stipend validation, application date restrictions, database indexes, notes length limits and duplicate prevention.
+
+### Independent Evaluation
+
+I evaluated the recommendations instead of implementing them blindly.
+
+- Retained the existing required and trim validators because Mongoose already rejects empty required strings.
+- Accepted integer-only stipend validation.
+- Accepted a maximum length for notes.
+- Added character limits for company and role fields.
+- Rejected application date locking because users should be able to correct dates.
+- Deferred additional indexes because of the application's current scale.
+- Avoided unique constraints because repeated applications may be legitimate.
+
+### Implementation
+
+Updated Application.js with custom stipend validation, meaningful validation error messages and maximum string lengths.
+
+### Independent Verification
+
+The following test cases were prepared using Mongoose's validateSync() method:
+
+- Valid internship application.
+- Whitespace-only company name.
+- Fractional stipend.
+- Invalid application status.
+
+Test results: Pending execution.
+
+### Final Outcome
+
+The schema improvements have been prepared to strengthen data validation while maintaining a simple and readable model. Final confirmation depends on executing the validation tests.
+
+### Key Learnings
+
+- Mongoose schemas and models.
+- Built-in and custom validators.
+- Data integrity and validation errors.
+- Evaluating AI-generated recommendations.
+- Balancing application requirements with code complexity.
+Tested a whitespace-only company name and confirmed
+that Mongoose's existing required and trim validators
+correctly reject it.
+
+This disproved Code0's suggestion that additional
+non-empty string validation was necessary.
+
+Identified a deprecation warning for validateSync()
+and switched to the recommended asynchronous
+validate() method for subsequent tests.
