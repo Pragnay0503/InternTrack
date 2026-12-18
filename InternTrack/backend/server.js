@@ -1,23 +1,8 @@
-
-const express = require("express");
-const cors = require("cors");
 const mongoose = require("mongoose");
 require("dotenv").config();
+const { createApp } = require("./app");
 
-const applicationRoutes = require(
-    "./routes/applicationRoutes"
-);
-
-const app = express();
-
-app.use(cors());
-app.use(express.json());
-
-app.get("/", function(req, res) {
-    res.send("InternTrack Backend is Running");
-});
-
-app.use("/api/applications", applicationRoutes);
+const app = createApp();
 
 mongoose.connect(process.env.MONGO_URI, {
     dbName: "interntrack"
@@ -26,9 +11,11 @@ mongoose.connect(process.env.MONGO_URI, {
     console.log("MongoDB Connected Successfully");
 
     const PORT = process.env.PORT || 5000;
+    // Bind strictly to loopback by default because this is a local single-user app without authentication
+    const HOST = process.env.HOST || "127.0.0.1";
 
-    app.listen(PORT, function() {
-        console.log("Server running on port " + PORT);
+    app.listen(PORT, HOST, function() {
+        console.log(`Server running on http://${HOST}:${PORT}`);
     });
 })
 .catch(function(error) {
