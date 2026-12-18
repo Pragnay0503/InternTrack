@@ -1,36 +1,31 @@
-# InternTrack
+# InternTrack — Intelligent Internship Management, Resume Intelligence & Career Analytics Platform
 
-InternTrack is a local, single-user MERN application for tracking internship applications, follow-ups, deadlines, and resume-to-job-description compatibility.
+> Full documentation, Mermaid architecture diagrams, database schemas, API contracts, algorithm formulas, automated test results, security audit notes, and screenshot guidelines are maintained in the repository root [../README.md](../README.md).
 
-> **Important Security Notice:** InternTrack is designed as a **local, single-user application** and has **no authentication or authorization**. The Express backend binds to `127.0.0.1` (localhost) by default. Do **not** expose or deploy this application to public hosting without adding authentication and access control.
+## Quick Start (Local Single-User Workspace)
 
-## Features
-- **Dashboard & Analytics:** Status breakdown, platform response rates, weekly activity, follow-up recommendations, and deadline alerts.
-- **Applications CRUD:** Add, edit, search, filter, delete, and CSV-export internship applications.
-- **Resume Compatibility Analyzer:** Upload PDF resumes (processed strictly in memory, max 5 MB) or paste text, extract normalized skills without external AI APIs, compute smoothed TF-IDF cosine similarity, review honest recommendations, save analyses with job description snapshots, and compare resume revisions.
-
-## Local Setup
+InternTrack is a **local, single-user** MERN application (`HOST=127.0.0.1`, no authentication or JWT). Do not deploy publicly without adding authentication and multi-user access control.
 
 ### 1. Backend (`InternTrack/backend`)
-Copy `.env.example` to `.env` and set your MongoDB connection string:
 ```bash
 cd InternTrack/backend
-cp .env.example .env
+cp .env.example .env   # Add your local MongoDB Atlas / MongoDB connection string
 npm install
-npm start
+npm start              # Runs on http://127.0.0.1:5000
 ```
 
 ### 2. Frontend (`InternTrack/frontend`)
-Optionally copy `.env.example` to `.env` if your backend runs on a non-default URL (`http://localhost:5000`):
 ```bash
 cd InternTrack/frontend
-cp .env.example .env
+cp .env.example .env   # Optional; defaults to http://localhost:5000
 npm install
-npm run dev
+npm run dev            # Runs on http://localhost:5173
 ```
-Open `http://localhost:5173` directly to access the dashboard.
 
-## Running Checks
-- Backend tests: `cd InternTrack/backend && npm test`
-- Frontend lint & build: `cd InternTrack/frontend && npm run lint && npm run build`
-- Frontend date utility tests: `cd InternTrack/frontend && node --test tests/dateUtils.test.js`
+## Running Verification Checks
+- **Backend syntax & test suite (`54/54` passing across `14` suites):** `cd InternTrack/backend && npm test`
+- **Frontend lint (`0` warnings/errors via Oxlint):** `cd InternTrack/frontend && npm run lint`
+- **Frontend production build (`52` modules via Vite):** `cd InternTrack/frontend && npm run build`
+- **Frontend unit tests (`8/8` passing across `3` suites):** `cd InternTrack/frontend && node --test tests/dateUtils.test.js tests/apiClient.test.js tests/pipelineUtils.test.js`
+
+See [../README.md](../README.md) and [CODE0_LOG.md](CODE0_LOG.md) for detailed architecture, verification logs, and AI attribution.

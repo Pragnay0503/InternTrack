@@ -1,6 +1,14 @@
 const mongoose = require("mongoose");
 const ApplicationModel = require("../models/Application");
 
+function sanitizeErrorMessage(message) {
+    if (typeof message !== "string") return "";
+    return message
+        .replace(/mongodb\+srv:\/\/[^:]+:[^@]+@/, "mongodb+srv://****:****@")
+        .replace(/mongodb:\/\/[^:]+:[^@]+@/, "mongodb://****:****@")
+        .replace(/MONGO_URI\s*=\s*/gi, "MONGO_URI=***");
+}
+
 function handleError(res, error) {
     if (error.name === "ValidationError" || error.name === "CastError") {
         return res.status(400).json({
@@ -8,7 +16,14 @@ function handleError(res, error) {
         });
     }
 
-    console.error(error.message);
+    if (error.code === 11000 || error.code === 11001) {
+        const dupKey = error.keyValue ? JSON.stringify(error.keyValue) : "unknown field";
+        return res.status(409).json({
+            message: `Duplicate record detected for ${dupKey}. A record with these values already exists.`
+        });
+    }
+
+    console.error(sanitizeErrorMessage(error.message));
 
     return res.status(500).json({
         message: "Internal server error"

@@ -4,7 +4,13 @@ const { createApp } = require("./app");
 
 const app = createApp();
 
-mongoose.connect(process.env.MONGO_URI, {
+const mongoUri = process.env.MONGO_URI;
+if (!mongoUri) {
+    console.error("FATAL: MONGO_URI environment variable is not set. Exiting.");
+    process.exit(1);
+}
+
+mongoose.connect(mongoUri, {
     dbName: "interntrack"
 })
 .then(function() {
